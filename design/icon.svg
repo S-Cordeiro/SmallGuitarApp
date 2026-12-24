@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#18181b"/>
+  <!-- Guitar pick -->
+  <path d="M256 92c-88 0-152 26-152 84 0 78 92 210 128 248 14 15 34 15 48 0 36-38 128-170 128-248 0-58-64-84-152-84z" fill="#d97706"/>
+  <!-- Three strings -->
+  <g stroke="#fef3c7" stroke-width="10" stroke-linecap="round" opacity="0.9">
+    <line x1="216" y1="150" x2="216" y2="330"/>
+    <line x1="256" y1="140" x2="256" y2="370"/>
+    <line x1="296" y1="150" x2="296" y2="330"/>
+  </g>
+</svg>
