@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 
 const TABS = [
@@ -32,19 +32,32 @@ export function TabBar() {
               <Link
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium ${
-                  active ? "text-amber-600 dark:text-amber-500" : "text-zinc-500 dark:text-zinc-400"
-                }`}
+                className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 fill-current">
-                  <path d={tab.icon} />
-                </svg>
-                {tab.label}
+                <TabContent icon={tab.icon} label={tab.label} active={active} />
               </Link>
             </li>
           );
         })}
       </ul>
     </nav>
+  );
+}
+
+/** Lights the tab up as soon as it is tapped, before the next page has loaded. */
+function TabContent({ icon, label, active }: { icon: string; label: string; active: boolean }) {
+  const { pending } = useLinkStatus();
+  const highlighted = active || pending;
+  return (
+    <span
+      className={`flex flex-col items-center gap-0.5 ${
+        highlighted ? "text-amber-600 dark:text-amber-500" : "text-zinc-500 dark:text-zinc-400"
+      }`}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 fill-current">
+        <path d={icon} />
+      </svg>
+      {label}
+    </span>
   );
 }
