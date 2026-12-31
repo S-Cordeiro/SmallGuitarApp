@@ -110,8 +110,7 @@ Règles :
     ├── app/
     │   ├── layout.tsx          # layout racine, métadonnées, viewport iOS
     │   ├── manifest.ts         # manifeste PWA
-    │   ├── login/page.tsx      # connexion par e-mail (lien magique + code)
-    │   ├── auth/confirm/route.ts  # callback du lien magique
+    │   ├── login/page.tsx      # connexion par e-mail + mot de passe
     │   ├── (app)/
     │   │   ├── layout.tsx      # vérifie la session + barre d'onglets en bas
     │   │   ├── page.tsx        # Accueil
@@ -222,18 +221,15 @@ Remarques :
 
 ## 6. Authentification : moi seul
 
-Connexion **sans mot de passe** par e-mail (Supabase Auth, « magic link »), avec plusieurs verrous :
+Connexion par **e-mail + mot de passe** (Supabase Auth, `signInWithPassword`), avec plusieurs verrous :
 
 1. **Liste autorisée côté app** : la variable `ALLOWED_EMAIL` contient mon adresse. L'action de connexion (côté serveur) refuse toute autre adresse avec un message neutre, sans appeler Supabase.
-2. **Pas de création de compte** : appeler `signInWithOtp` avec `shouldCreateUser: false`. Mon compte est créé une seule fois à la main dans Supabase (voir section 9), puis les inscriptions sont désactivées dans les réglages Supabase.
+2. **Pas de création de compte** : l'app n'a aucun formulaire d'inscription. Mon compte (avec son mot de passe) est créé une seule fois à la main dans Supabase (voir section 9), et les inscriptions sont désactivées dans les réglages Supabase.
 3. **RLS** : même connecté, un utilisateur ne peut lire et écrire que les lignes où `user_id` = son identifiant (section 5).
-4. **Protection des pages** : toutes les pages sauf `/login` et `/auth/*` redirigent vers `/login` sans session valide. Le layout `(app)` revérifie la session côté serveur et que l'e-mail est bien `ALLOWED_EMAIL`.
+4. **Protection des pages** : toutes les pages sauf `/login` redirigent vers `/login` sans session valide. Le layout `(app)` revérifie la session côté serveur et que l'e-mail est bien `ALLOWED_EMAIL`.
 5. **Server Actions et routes API** : le layout ne les protège pas (elles sont appelables directement). Chacune revérifie la session et `ALLOWED_EMAIL` via une fonction commune (`requireUser()`).
 
-⚠️ **Piège iPhone + PWA** : sur iOS, un lien magique cliqué dans l'app Mail s'ouvre dans Safari, pas dans l'app installée sur l'écran d'accueil ; la session se retrouve alors dans Safari et pas dans la PWA. Solution à mettre en place :
-- Modifier le modèle d'e-mail « Magic Link » dans Supabase pour qu'il contienne **aussi le code à 6 chiffres** (`{{ .Token }}`) en plus du lien.
-- Sur la page `/login`, après l'envoi, afficher un champ « Code reçu par e-mail » qui appelle `verifyOtp` (type `email`). Depuis la PWA, je tape le code ; depuis un navigateur, je peux cliquer le lien.
-- Régler une durée de session longue pour ne pas devoir me reconnecter souvent.
+Pourquoi pas de lien magique / code par e-mail (décision du 2026-12-31) : sur iPhone, un lien cliqué dans Mail s'ouvre dans Safari et pas dans la PWA ; la parade (ajouter le code `{{ .Token }}` au modèle d'e-mail) est impossible sur l'offre gratuite de Supabase avec l'envoi d'e-mails intégré (modèles non modifiables), qui est en plus limité à ~2 e-mails par heure. Le mot de passe fonctionne directement dans la PWA. Régler une durée de session longue pour ne pas devoir me reconnecter souvent.
 
 Ne jamais utiliser la clé secrète / `service_role` de Supabase dans l'app : elle n'est pas nécessaire ici.
 
@@ -280,11 +276,10 @@ Tests minimum (`daily-draw.test.ts`) : déterminisme (même seed = même résult
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=   # clé publique « publishable » (ou « anon » sur les anciens projets)
 ALLOWED_EMAIL=
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
 - `.env.local` contient mes vraies valeurs en local et est listé dans `.gitignore`.
-- Sur Vercel, les mêmes variables sont saisies dans les réglages du projet (avec `NEXT_PUBLIC_SITE_URL` = l'adresse Vercel).
+- Sur Vercel, les mêmes variables sont saisies dans les réglages du projet.
 - Les variables `NEXT_PUBLIC_*` sont visibles dans le navigateur : n'y mettre que des valeurs publiques. `ALLOWED_EMAIL` ne doit **pas** être préfixée `NEXT_PUBLIC_`.
 - Adapte les noms si la doc Supabase actuelle en recommande d'autres, et préviens-moi.
 
@@ -297,23 +292,19 @@ Quand on arrive à l'étape concernée, guide-moi pas à pas. Je m'inscris parto
 ### Supabase
 1. Créer un compte sur supabase.com (« Continue with GitHub »), puis un nouveau projet (région Europe, ex. Paris ou Francfort). Noter le mot de passe de la base dans un endroit sûr.
 2. Dans **SQL Editor**, coller et exécuter `supabase/migrations/0001_init.sql`.
-3. Dans **Authentication → Users**, ajouter mon utilisateur avec mon adresse e-mail.
+3. Dans **Authentication → Users**, ajouter mon utilisateur avec mon adresse e-mail et un mot de passe (cocher « Auto Confirm User »).
 4. Dans les réglages d'authentification : **désactiver les nouvelles inscriptions**, garder le fournisseur Email activé, régler la durée de session.
-5. Modifier le modèle d'e-mail **Magic Link** pour y ajouter le code `{{ .Token }}` (section 6) et adapter le lien au callback `/auth/confirm` si la doc le recommande.
-6. Dans **URL Configuration** : Site URL = l'adresse Vercel ; Redirect URLs = `http://localhost:3000/**` et l'adresse Vercel `/**`.
-7. Récupérer l'URL du projet et la clé publique (« publishable » / « anon ») pour `.env.local`.
+5. Récupérer l'URL du projet et la clé publique (« publishable » / « anon ») pour `.env.local`.
 
-Note : l'envoi d'e-mails intégré à Supabase est limité (quelques e-mails par heure), suffisant pour moi seul. Pas besoin de configurer un SMTP pour l'instant.
 
 ### Vercel
 1. Créer un compte sur vercel.com (« Continue with GitHub »), offre gratuite « Hobby ».
 2. **Add New → Project**, importer le dépôt GitHub de l'app.
 3. Saisir les variables d'environnement (section 8), puis déployer.
 4. Chaque push sur `main` redéploie automatiquement ; chaque branche ou pull request a sa propre adresse de prévisualisation.
-5. Reporter l'adresse Vercel dans les réglages URL de Supabase.
 
 ### iPhone
-Ouvrir l'adresse Vercel dans Safari → bouton Partager → « Sur l'écran d'accueil ». Se connecter avec le code à 6 chiffres.
+Ouvrir l'adresse Vercel dans Safari → bouton Partager → « Sur l'écran d'accueil ». Se connecter avec mon e-mail et mon mot de passe.
 
 ---
 
@@ -351,7 +342,7 @@ Ouvrir l'adresse Vercel dans Safari → bouton Partager → « Sur l'écran d'ac
 Construis dans cet ordre. **Un jalon = une branche, des petits commits, et un point d'étape avec moi** (ce qui marche, comment le tester, ce qui vient ensuite). Ne passe pas au jalon suivant sans mon accord.
 
 0. **Initialisation** : `create-next-app` (TypeScript, App Router, Tailwind, ESLint, dossier `src/`), Prettier, Vitest, TypeScript strict, `.gitignore`, `.env.example`, README de base, scripts npm. Page d'accueil « Bonjour ».
-1. **Supabase et connexion** : je crée le projet Supabase (guide-moi), migration `0001_init.sql`, clients Supabase, page `/login` (lien magique + code), callback, protection des pages, déconnexion, vérification `ALLOWED_EMAIL`.
+1. **Supabase et connexion** : je crée le projet Supabase (guide-moi), migration `0001_init.sql`, clients Supabase, page `/login` (e-mail + mot de passe), protection des pages, déconnexion, vérification `ALLOWED_EMAIL`.
 2. **Mise en page et premier déploiement** : layout mobile, barre d'onglets Accueil / Bibliothèque, thème clair/sombre. Je crée le projet Vercel (guide-moi) et on vérifie la connexion sur mon iPhone.
 3. **Bibliothèque** : liste, ajout rapide, modification, suppression, liens avec type détecté (+ tests `links.ts`), tags avec suggestions, recherche, filtre par tags.
 4. **En cours d'apprentissage** : section sur l'Accueil, ajout, modification, suppression, action « Je le connais ! ».
