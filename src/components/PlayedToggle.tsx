@@ -1,10 +1,9 @@
 "use client";
 
-import { useId, useOptimistic, useState, useTransition } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 import { setPlayedToday } from "@/actions/practice";
 
 export function PlayedToggle({ songId, played }: { songId: string; played: boolean }) {
-  const id = useId();
   const [optimisticPlayed, setOptimisticPlayed] = useOptimistic(played);
   const [, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -19,24 +18,19 @@ export function PlayedToggle({ songId, played }: { songId: string; played: boole
   }
 
   return (
-    <div className="w-full">
-      <label
-        htmlFor={id}
-        className={`flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl px-3 font-medium ${
-          optimisticPlayed ? "bg-turquoise text-ink" : "bg-fg/10"
-        }`}
-      >
+    <div className="flex shrink-0 flex-col items-end">
+      {/* The label only enlarges the touch area around the checkbox. */}
+      <label className="-m-2 flex h-11 w-11 cursor-pointer items-center justify-center">
         <input
-          id={id}
           type="checkbox"
+          aria-label="Joué aujourd'hui"
           checked={optimisticPlayed}
           onChange={(event) => toggle(event.target.checked)}
-          className="h-6 w-6 accent-ink"
+          className="h-7 w-7 cursor-pointer accent-turquoise"
         />
-        Joué aujourd&apos;hui
       </label>
       {error && (
-        <p role="alert" className="mt-1 text-sm text-red-700 dark:text-red-400">
+        <p role="alert" className="mt-1 max-w-32 text-right text-xs text-red-700 dark:text-red-400">
           {error}
         </p>
       )}

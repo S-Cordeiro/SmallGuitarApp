@@ -1,11 +1,12 @@
 import type { ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "secondary" | "ghost" | "subtle" | "danger";
 
 const VARIANT_CLASSES: Record<Variant, string> = {
   primary: "bg-primary text-on-primary hover:opacity-90 active:opacity-80",
   secondary: "bg-fg/10 text-fg hover:bg-fg/15 active:bg-fg/20",
   ghost: "text-fg hover:bg-fg/10",
+  subtle: "text-sm font-medium text-fg/60 hover:bg-fg/10",
   danger: "bg-red-600 text-white hover:bg-red-700",
 };
 

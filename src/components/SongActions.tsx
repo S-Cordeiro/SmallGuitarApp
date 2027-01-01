@@ -26,27 +26,28 @@ export function SongActions({ song, tagSuggestions }: { song: Song; tagSuggestio
           Je le connais !
         </Button>
       )}
-      <SongDialog
-        song={song}
-        status={song.status}
-        tagSuggestions={tagSuggestions}
-        triggerLabel="Modifier"
-        title="Modifier le morceau"
-        variant="secondary"
-      />
-      <Button
-        type="button"
-        variant="ghost"
-        disabled={pending}
-        className="text-red-700 dark:text-red-400"
-        onClick={() => {
-          if (window.confirm(`Supprimer « ${song.title} » ? Son historique sera aussi effacé.`)) {
-            run(() => deleteSong(song.id));
-          }
-        }}
-      >
-        Supprimer
-      </Button>
+      <div className="ml-auto flex">
+        <SongDialog
+          song={song}
+          status={song.status}
+          tagSuggestions={tagSuggestions}
+          triggerLabel="Modifier"
+          title="Modifier le morceau"
+          variant="subtle"
+        />
+        <Button
+          type="button"
+          variant="subtle"
+          disabled={pending}
+          onClick={() => {
+            if (window.confirm(`Supprimer « ${song.title} » ? Son historique sera aussi effacé.`)) {
+              run(() => deleteSong(song.id));
+            }
+          }}
+        >
+          Supprimer
+        </Button>
+      </div>
       {error && (
         <p role="alert" className="w-full text-sm text-red-700 dark:text-red-400">
           {error}

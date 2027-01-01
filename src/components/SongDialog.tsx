@@ -19,7 +19,7 @@ export function SongDialog({
   tagSuggestions: string[];
   triggerLabel: string;
   title: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "subtle";
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   // Changes on every opening so the form starts fresh.

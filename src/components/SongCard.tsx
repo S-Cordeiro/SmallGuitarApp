@@ -3,7 +3,7 @@ import type { Song } from "@/types/database";
 
 const LINK_STYLES = {
   tab: "bg-turquoise/20 text-fg",
-  video: "bg-terracotta/25 text-fg",
+  video: "bg-fg text-page",
   other: "bg-fg/10 text-fg",
 };
 

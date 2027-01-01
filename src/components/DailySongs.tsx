@@ -11,9 +11,10 @@ export function DailySongs({ songs }: { songs: DailySong[] }) {
         <ul className="space-y-3">
           {songs.map((song) => (
             <li key={song.id}>
-              <SongCard song={song}>
-                <PlayedToggle songId={song.id} played={song.playedToday} />
-              </SongCard>
+              <SongCard
+                song={song}
+                top={<PlayedToggle songId={song.id} played={song.playedToday} />}
+              />
             </li>
           ))}
         </ul>
