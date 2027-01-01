@@ -5,7 +5,7 @@ import { ScaleSheet } from "@/components/memo/ScaleSheet";
 import { Sheet } from "@/components/memo/Sheet";
 import { TriadSheet } from "@/components/memo/TriadSheet";
 import { PageHeader } from "@/components/ui/Section";
-import { MAJOR_SCALE, naturalNotes, PENTATONIC_MINOR } from "@/lib/fretboard";
+import { fretboardNotes, MAJOR_SCALE, PENTATONIC_MINOR } from "@/lib/fretboard";
 
 export const metadata: Metadata = { title: "Mémo" };
 
@@ -35,15 +35,10 @@ export default function MemoPage() {
       </Sheet>
       <Sheet title="Notes sur le manche" accent="sand">
         <p className="text-sm text-fg/75">
-          Notes naturelles jusqu&apos;à la case 12 (ensuite, tout recommence). Entre deux notes
-          espacées de deux cases se trouve un dièse (♯). Pas de dièse entre E et F, ni entre B et C.
+          Toutes les notes jusqu&apos;à la case 12 (ensuite, tout recommence). Les dièses (♯) sont
+          en turquoise. Pas de dièse entre E et F, ni entre B et C.
         </p>
-        <Fretboard
-          dots={naturalNotes(12)}
-          from={0}
-          to={12}
-          label="Notes naturelles sur le manche"
-        />
+        <Fretboard dots={fretboardNotes(12)} from={0} to={12} label="Notes sur le manche" />
         <NoteGame />
       </Sheet>
       <Sheet title="Triades majeures" accent="terracotta">

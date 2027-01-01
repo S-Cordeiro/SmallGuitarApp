@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  fretboardNotes,
   MAJOR_SCALE,
-  naturalNotes,
   PENTATONIC_MINOR,
-  randomNaturalNote,
+  randomNote,
   scalePositions,
-  triadShapes,
   type FretDot,
 } from "./fretboard";
 
@@ -36,53 +35,30 @@ describe("scalePositions", () => {
   });
 });
 
-describe("triadShapes", () => {
-  it("gives 3 inversions on each of the 4 string groups", () => {
-    const groups = triadShapes(0, "major");
-    expect(groups).toHaveLength(4);
-    groups.forEach((g) => expect(g.shapes).toHaveLength(3));
+describe("fretboardNotes", () => {
+  it("lists every note and flags the sharps", () => {
+    const dots = fretboardNotes(12);
+    expect(dots).toHaveLength(6 * 13);
+    expect(dots.find((d) => d.string === 1 && d.fret === 2)).toMatchObject({
+      label: "B",
+      sharp: false,
+    });
+    expect(dots.find((d) => d.string === 1 && d.fret === 1)).toMatchObject({
+      label: "A♯",
+      sharp: true,
+    });
+    expect(dots.filter((d) => d.sharp)).toHaveLength(30); // 5 sharps per octave, 6 strings
   });
+});
 
-  it("builds a correct C major root position on D-G-B", () => {
-    const group = triadShapes(0, "major")[2];
-    const root = group?.shapes.find((s) => s.inversion === 0)?.dots ?? [];
-    expect(root.map((d) => [d.string, d.fret, d.label])).toEqual([
-      [2, 10, "R"],
-      [3, 9, "3"],
-      [4, 8, "5"],
-    ]);
-  });
-
-  it("labels the minor third", () => {
-    const labels = triadShapes(0, "minor").flatMap((g) =>
-      g.shapes.flatMap((s) => s.dots.map((d) => d.label)),
-    );
-    expect(new Set(labels)).toEqual(new Set(["R", "♭3", "5"]));
-  });
-
-  it("keeps every triad within a hand span", () => {
-    for (const quality of ["major", "minor"] as const) {
-      for (const group of triadShapes(0, quality)) {
-        for (const { dots } of group.shapes) {
-          const fs = dots.map((d) => d.fret);
-          expect(Math.max(...fs) - Math.min(...fs)).toBeLessThanOrEqual(4);
-        }
-      }
+describe("randomNote", () => {
+  it("never repeats the previous note and includes sharps", () => {
+    const seen = new Set<number>();
+    for (let i = 0; i < 110; i++) {
+      const note = randomNote(0, () => i / 110);
+      expect(note).not.toBe(0);
+      seen.add(note);
     }
-  });
-});
-
-describe("naturalNotes", () => {
-  it("lists natural notes only", () => {
-    const dots = naturalNotes(12);
-    expect(dots.every((d) => d.label.length === 1)).toBe(true);
-    expect(dots.find((d) => d.string === 1 && d.fret === 2)?.label).toBe("B");
-    expect(dots.filter((d) => d.string === 0)).toHaveLength(8); // E F G A B C D E
-  });
-});
-
-describe("randomNaturalNote", () => {
-  it("never repeats the previous note", () => {
-    for (let i = 0; i < 50; i++) expect(randomNaturalNote(0, () => i / 50)).not.toBe(0);
+    expect(seen.size).toBe(11);
   });
 });

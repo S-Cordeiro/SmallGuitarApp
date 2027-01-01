@@ -73,14 +73,16 @@ export function Fretboard({
             cx={x(dot.fret)}
             cy={y(dot.string)}
             r={radius}
-            className={dot.root ? "fill-terracotta" : "fill-fg"}
+            className={dot.root ? "fill-terracotta" : dot.sharp ? "fill-turquoise" : "fill-fg"}
           />
           <text
             x={x(dot.fret)}
             y={y(dot.string)}
             dy="0.35em"
             textAnchor="middle"
-            className={`text-[9px] font-bold ${dot.root ? "fill-maroon" : "fill-surface"}`}
+            className={`font-bold ${dot.label.length > 1 ? "text-[7.5px]" : "text-[9px]"} ${
+              dot.root ? "fill-maroon" : dot.sharp ? "fill-ink" : "fill-surface"
+            }`}
           >
             {dot.label}
           </text>

@@ -1,4 +1,6 @@
-import { fretWindow, INVERSION_NAMES, triadShapes, type TriadQuality } from "@/lib/fretboard";
+import { fretWindow } from "@/lib/fretboard";
+import { INVERSION_NAMES, triadShapes, type TriadQuality } from "@/lib/triads";
+import { ChordGame } from "./ChordGame";
 import { noteName, STANDARD_TUNING } from "@/lib/tunings";
 import { Fretboard } from "./Fretboard";
 
@@ -39,6 +41,7 @@ export function TriadSheet({ rootPc, quality }: { rootPc: number; quality: Triad
           </div>
         </section>
       ))}
+      <ChordGame quality={quality} />
     </>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { pitchClass, randomNaturalNote } from "@/lib/fretboard";
+import { pitchClass, randomNote } from "@/lib/fretboard";
 import { noteName } from "@/lib/tunings";
 import { Button } from "../ui/Button";
 import { usePitch, type NoteReading } from "../tuner/usePitch";
@@ -16,7 +16,7 @@ export function NoteGame() {
   const targetRef = useRef<number | null>(null);
 
   const next = useCallback((previous: number | null) => {
-    const note = randomNaturalNote(previous);
+    const note = randomNote(previous);
     targetRef.current = note;
     setTarget(note);
   }, []);
