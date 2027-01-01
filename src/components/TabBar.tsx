@@ -14,6 +14,11 @@ const TABS = [
     label: "Bibliothèque",
     icon: "M4 4h4v16H4zM10 4h4v16h-4zM15.5 4.6l3.9-1 4 15.5-3.9 1z",
   },
+  {
+    href: "/accordeur",
+    label: "Accordeur",
+    icon: "M8 2h2v8a2 2 0 0 0 4 0V2h2v8a4 4 0 0 1-3 3.87V22h-2v-8.13A4 4 0 0 1 8 10z",
+  },
 ];
 
 export function TabBar() {
