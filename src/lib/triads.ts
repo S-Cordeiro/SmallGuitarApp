@@ -94,9 +94,8 @@ export type TriadChallenge = {
   quality: TriadQuality;
   strings: StringSet;
   inversion: number;
-  /** Which of the 3 strings shows its note (0 = lowest), and that note. */
+  /** Which of the 3 strings (0 = lowest) holds the root, shown on the diagram. */
   hintPosition: number;
-  hintPc: number;
   /** MIDI notes of every correct way to play it. */
   voicings: number[][];
 };
@@ -112,14 +111,13 @@ export function randomTriadChallenge(
   const rootPc = roots[pick(roots.length)] ?? 0;
   const strings = STRING_SETS[pick(STRING_SETS.length)] ?? STRING_SETS[0];
   const inversion = pick(3);
-  const hintPosition = pick(3);
   return {
     rootPc,
     quality,
     strings,
     inversion,
-    hintPosition,
-    hintPc: triadTone(rootPc, quality, inversion, hintPosition),
+    // The root sits on the string where the inversion puts it.
+    hintPosition: (3 - inversion) % 3,
     voicings: triadVoicings(rootPc, quality, strings, inversion).map((dots) =>
       dots.map((dot) => openString(dot.string) + dot.fret),
     ),

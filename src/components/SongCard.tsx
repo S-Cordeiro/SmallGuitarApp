@@ -1,5 +1,6 @@
-import { detectLinkType, LINK_LABELS, shortenUrl } from "@/lib/links";
+import { detectLinkType, LINK_LABELS } from "@/lib/links";
 import type { Song } from "@/types/database";
+import { Icon } from "./ui/Icon";
 
 const LINK_STYLES = {
   tab: "bg-turquoise/20 text-fg",
@@ -15,18 +16,19 @@ export function TagChip({ tag }: { tag: string }) {
   );
 }
 
-function SongLink({ url, compact }: { url: string; compact: boolean }) {
+/** A link shown as a small icon: note = tab, play = video. */
+function SongLink({ url }: { url: string }) {
   const type = detectLinkType(url);
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl px-3 text-sm ${LINK_STYLES[type]}`}
-      aria-label={compact ? `${LINK_LABELS[type]} : ${url}` : undefined}
+      aria-label={`${LINK_LABELS[type]} : ${url}`}
+      title={LINK_LABELS[type]}
+      className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${LINK_STYLES[type]}`}
     >
-      <span className="font-semibold">{LINK_LABELS[type]}</span>
-      {!compact && <span className="truncate opacity-75">{shortenUrl(url, 28)}</span>}
+      <Icon name={type === "other" ? "link" : type} />
     </a>
   );
 }
@@ -40,7 +42,7 @@ export function SongCard({
 }: {
   song: Song;
   top?: React.ReactNode;
-  /** Smaller tile, for the two-column library. */
+  /** Smaller tile, for two-column lists. */
   compact?: boolean;
   children?: React.ReactNode;
 }) {
@@ -67,8 +69,8 @@ export function SongCard({
       {song.links.length > 0 && (
         <ul className={`flex flex-wrap gap-2 ${compact ? "mt-2" : "mt-3"}`} aria-label="Liens">
           {song.links.map((url) => (
-            <li key={url} className="max-w-full">
-              <SongLink url={url} compact={compact} />
+            <li key={url}>
+              <SongLink url={url} />
             </li>
           ))}
         </ul>

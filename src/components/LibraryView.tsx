@@ -100,7 +100,7 @@ export function LibraryView({ songs, allTags }: { songs: Song[]; allTags: string
           {visible.map((song) => (
             <li key={song.id} className="mb-3 break-inside-avoid">
               <SongCard song={song} compact>
-                <SongActions song={song} tagSuggestions={allTags} compact />
+                <SongActions song={song} tagSuggestions={allTags} />
               </SongCard>
             </li>
           ))}

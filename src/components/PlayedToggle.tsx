@@ -2,6 +2,7 @@
 
 import { useOptimistic, useState, useTransition } from "react";
 import { setPlayedToday } from "@/actions/practice";
+import { CornerCheckbox } from "./ui/CornerCheckbox";
 
 export function PlayedToggle({
   songId,
@@ -27,22 +28,11 @@ export function PlayedToggle({
   }
 
   return (
-    <div className="flex shrink-0 flex-col items-end">
-      {/* The label only enlarges the touch area around the checkbox. */}
-      <label className="-m-2 flex h-11 w-11 cursor-pointer items-center justify-center">
-        <input
-          type="checkbox"
-          aria-label="Joué aujourd'hui"
-          checked={optimisticPlayed}
-          onChange={(event) => toggle(event.target.checked)}
-          className="h-7 w-7 cursor-pointer accent-turquoise"
-        />
-      </label>
-      {error && (
-        <p role="alert" className="mt-1 max-w-32 text-right text-xs text-red-700 dark:text-red-400">
-          {error}
-        </p>
-      )}
-    </div>
+    <CornerCheckbox
+      label="Joué aujourd'hui"
+      checked={optimisticPlayed}
+      onChange={toggle}
+      error={error}
+    />
   );
 }

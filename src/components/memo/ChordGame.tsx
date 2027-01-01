@@ -70,7 +70,7 @@ export function ChordGame({ quality }: { quality: TriadQuality }) {
       <div className="rounded-2xl bg-sunken p-4 text-center ring-1 ring-fg/10">
         <h3 className="font-bold">Mini-jeu : joue l&apos;accord</h3>
         <p className="mt-2 text-sm text-fg/70">
-          Un accord s&apos;affiche avec les 3 cordes à utiliser (en gras) et la note à placer sur
+          Le schéma montre les 3 cordes à utiliser (en gras) et la fondamentale de la triade sur
           l&apos;une d&apos;elles. Égrène les 3 notes une par une.
         </p>
         {status === "denied" && (
@@ -98,13 +98,14 @@ export function ChordGame({ quality }: { quality: TriadQuality }) {
   const hintString = challenge.strings[challenge.hintPosition] ?? 0;
   return (
     <div className="rounded-2xl bg-sunken p-4 text-center ring-1 ring-fg/10">
-      <p className="text-4xl font-bold">{name.symbol}</p>
-      <p className="text-fg/70">{name.french}</p>
+      <p className="text-sm font-semibold text-fg/70">
+        Triade {challenge.quality === "major" ? "majeure" : "mineure"}
+      </p>
       <ChordPrompt
         strings={challenge.strings}
         hintString={hintString}
-        hintPc={challenge.hintPc}
-        label={`${name.french}, ${noteName(challenge.hintPc).letter} sur la corde ${6 - hintString}`}
+        hintPc={challenge.rootPc}
+        label={`${name.french}, fondamentale ${noteName(challenge.rootPc).letter} sur la corde ${6 - hintString}`}
       />
       <div className="mt-2 flex justify-center gap-2" aria-hidden="true">
         {[0, 1, 2].map((i) => (

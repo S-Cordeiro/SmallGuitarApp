@@ -53,13 +53,15 @@ describe("triadVoicings", () => {
 });
 
 describe("randomTriadChallenge", () => {
-  it("shows a chord tone on one of the 3 strings and lists playable voicings", () => {
+  it("puts the root on the right string and lists playable voicings", () => {
     for (let i = 0; i < 40; i++) {
       const challenge = randomTriadChallenge("major", true, () => (i * 0.137) % 1);
       expect(challenge.voicings.length).toBeGreaterThan(0);
       challenge.voicings.forEach((notes) => expect(notes).toHaveLength(3));
       const pcs = challenge.voicings[0]?.map((m) => m % 12) ?? [];
-      expect(pcs).toContain(challenge.hintPc);
+      const hintFirst = challenge.voicings[0]?.[challenge.hintPosition] ?? -1;
+      expect(hintFirst % 12).toBe(challenge.rootPc);
+      expect(pcs).toContain(challenge.rootPc);
     }
   });
 });

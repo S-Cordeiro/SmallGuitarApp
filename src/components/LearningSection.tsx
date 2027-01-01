@@ -1,4 +1,5 @@
 import type { Song } from "@/types/database";
+import { KnownToggle } from "./KnownToggle";
 import { SongActions } from "./SongActions";
 import { SongCard } from "./SongCard";
 import { SongDialog } from "./SongDialog";
@@ -27,10 +28,10 @@ export function LearningSection({
       {songs.length === 0 ? (
         <EmptyState>Aucun morceau en cours. Ajoute celui que tu veux apprendre !</EmptyState>
       ) : (
-        <ul className="space-y-3">
+        <ul className="columns-2 gap-3">
           {songs.map((song) => (
-            <li key={song.id}>
-              <SongCard song={song}>
+            <li key={song.id} className="mb-3 break-inside-avoid">
+              <SongCard song={song} compact top={<KnownToggle songId={song.id} />}>
                 <SongActions song={song} tagSuggestions={tagSuggestions} />
               </SongCard>
             </li>
