@@ -3,8 +3,9 @@
 export const MIN_FREQUENCY = 60;
 export const MAX_FREQUENCY = 1000;
 
-const SILENCE_RMS = 0.01;
-const MIN_CLARITY = 0.6;
+// Low, so a string that is fading out while being tuned is still followed.
+const SILENCE_RMS = 0.002;
+const MIN_CLARITY = 0.5;
 const PEAK_RATIO = 0.9;
 
 /** Returns the fundamental frequency (Hz) of the sound, or null if silent / not a clear note. */

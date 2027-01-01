@@ -72,12 +72,8 @@ export function TunerGauge({
           );
         })}
         <g
-          style={{
-            transform: `rotate(${angleFor(clamped)}deg)`,
-            transformOrigin: `${CENTER.x}px ${CENTER.y}px`,
-            transition: "transform 120ms ease-out",
-            opacity: cents === null ? 0.2 : 1,
-          }}
+          transform={`rotate(${angleFor(clamped)} ${CENTER.x} ${CENTER.y})`}
+          opacity={cents === null ? 0.2 : 1}
         >
           <line
             x1={CENTER.x}

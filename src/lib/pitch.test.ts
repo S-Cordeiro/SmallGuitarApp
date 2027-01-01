@@ -34,6 +34,17 @@ describe("detectPitch", () => {
     expect(Math.abs(centsOff(found ?? 0, 82.41))).toBeLessThan(3);
   });
 
+  it("still follows a quiet, fading string", () => {
+    const found = detectPitch(
+      tone([
+        [110, 0.005],
+        [220, 0.004],
+      ]),
+      RATE,
+    );
+    expect(Math.abs(centsOff(found ?? 0, 110))).toBeLessThan(3);
+  });
+
   it("returns null for silence", () => {
     expect(detectPitch(new Float32Array(4096), RATE)).toBeNull();
   });
