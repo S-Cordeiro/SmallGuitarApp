@@ -5,6 +5,7 @@ import { pitchClass, randomNote } from "@/lib/fretboard";
 import { noteName } from "@/lib/tunings";
 import { Button } from "../ui/Button";
 import { usePitch, type NoteReading } from "../tuner/usePitch";
+import { SharpsToggle } from "./SharpsToggle";
 
 /** Played notes further than this from the target (in cents) don't count. */
 const TOLERANCE_CENTS = 40;
@@ -14,9 +15,17 @@ export function NoteGame() {
   const [target, setTarget] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const targetRef = useRef<number | null>(null);
+  const [withSharps, setWithSharps] = useState(false);
+  // Read by the microphone callback, which must not change on every render.
+  const sharpsRef = useRef(false);
+
+  function toggleSharps(checked: boolean) {
+    sharpsRef.current = checked;
+    setWithSharps(checked);
+  }
 
   const next = useCallback((previous: number | null) => {
-    const note = randomNote(previous);
+    const note = randomNote(previous, sharpsRef.current);
     targetRef.current = note;
     setTarget(note);
   }, []);
@@ -48,7 +57,8 @@ export function NoteGame() {
             {reading ? `Entendu : ${noteName(reading.midi).letter}` : "J'écoute…"} · {score} trouvée
             {score > 1 ? "s" : ""}
           </p>
-          <div className="mt-4 flex gap-2">
+          <SharpsToggle checked={withSharps} onChange={toggleSharps} />
+          <div className="mt-2 flex gap-2">
             <Button
               type="button"
               variant="secondary"
@@ -73,9 +83,10 @@ export function NoteGame() {
               Accès au micro refusé. Autorise-le dans les réglages de l&apos;iPhone.
             </p>
           )}
+          <SharpsToggle checked={withSharps} onChange={toggleSharps} />
           <Button
             type="button"
-            className="mt-4 w-full"
+            className="mt-2 w-full"
             onClick={() => {
               setScore(0);
               next(null);

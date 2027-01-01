@@ -12,6 +12,7 @@ import { noteName } from "@/lib/tunings";
 import { Button } from "../ui/Button";
 import { usePitch, type NoteReading } from "../tuner/usePitch";
 import { ChordPrompt } from "./ChordPrompt";
+import { SharpsToggle } from "./SharpsToggle";
 
 const TOLERANCE_CENTS = 40;
 const NEXT_DELAY_MS = 1200;
@@ -26,9 +27,17 @@ export function ChordGame({ quality }: { quality: TriadQuality }) {
     heard: [],
     done: false,
   });
+  const [withSharps, setWithSharps] = useState(false);
+  // Read when picking the next chord, from the microphone callback too.
+  const sharpsRef = useRef(false);
+
+  function toggleSharps(checked: boolean) {
+    sharpsRef.current = checked;
+    setWithSharps(checked);
+  }
 
   const next = useCallback(() => {
-    const fresh = randomTriadChallenge(quality);
+    const fresh = randomTriadChallenge(quality, sharpsRef.current);
     state.current = { challenge: fresh, heard: [], done: false };
     setChallenge(fresh);
     setHeard([]);
@@ -69,9 +78,10 @@ export function ChordGame({ quality }: { quality: TriadQuality }) {
             Accès au micro refusé. Autorise-le dans les réglages de l&apos;iPhone.
           </p>
         )}
+        <SharpsToggle checked={withSharps} onChange={toggleSharps} />
         <Button
           type="button"
-          className="mt-4 w-full"
+          className="mt-2 w-full"
           onClick={() => {
             setScore(0);
             next();
@@ -112,7 +122,8 @@ export function ChordGame({ quality }: { quality: TriadQuality }) {
             : "J'écoute…"}{" "}
         · {score} réussi{score > 1 ? "s" : ""}
       </p>
-      <div className="mt-4 flex gap-2">
+      <SharpsToggle checked={withSharps} onChange={toggleSharps} />
+      <div className="mt-2 flex gap-2">
         <Button type="button" variant="secondary" className="flex-1" onClick={next}>
           Passer
         </Button>

@@ -55,11 +55,20 @@ describe("triadVoicings", () => {
 describe("randomTriadChallenge", () => {
   it("shows a chord tone on one of the 3 strings and lists playable voicings", () => {
     for (let i = 0; i < 40; i++) {
-      const challenge = randomTriadChallenge("major", () => (i * 0.137) % 1);
+      const challenge = randomTriadChallenge("major", true, () => (i * 0.137) % 1);
       expect(challenge.voicings.length).toBeGreaterThan(0);
       challenge.voicings.forEach((notes) => expect(notes).toHaveLength(3));
       const pcs = challenge.voicings[0]?.map((m) => m % 12) ?? [];
       expect(pcs).toContain(challenge.hintPc);
+    }
+  });
+});
+
+describe("randomTriadChallenge without sharps", () => {
+  it("only picks natural roots", () => {
+    for (let i = 0; i < 50; i++) {
+      const { rootPc } = randomTriadChallenge("minor", false, () => (i * 0.173) % 1);
+      expect([0, 2, 4, 5, 7, 9, 11]).toContain(rootPc);
     }
   });
 });

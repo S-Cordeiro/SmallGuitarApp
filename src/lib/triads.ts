@@ -1,5 +1,13 @@
 /** Closed triads on three adjacent strings, for the cheat sheet and the chord game. */
-import { fretOf, MAX_FRET, minFret, openString, pitchClass, type FretDot } from "./fretboard";
+import {
+  fretOf,
+  gamePitchClasses,
+  MAX_FRET,
+  minFret,
+  openString,
+  pitchClass,
+  type FretDot,
+} from "./fretboard";
 import { noteName } from "./tunings";
 
 export const STRING_SETS = [
@@ -93,9 +101,15 @@ export type TriadChallenge = {
   voicings: number[][];
 };
 
-export function randomTriadChallenge(quality: TriadQuality, random = Math.random): TriadChallenge {
+/** A random triad to play; `withSharps` allows roots like C♯ or F♯. */
+export function randomTriadChallenge(
+  quality: TriadQuality,
+  withSharps: boolean,
+  random = Math.random,
+): TriadChallenge {
   const pick = (count: number) => Math.floor(random() * count) % count;
-  const rootPc = pick(12);
+  const roots = gamePitchClasses(withSharps);
+  const rootPc = roots[pick(roots.length)] ?? 0;
   const strings = STRING_SETS[pick(STRING_SETS.length)] ?? STRING_SETS[0];
   const inversion = pick(3);
   const hintPosition = pick(3);

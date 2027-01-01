@@ -94,8 +94,19 @@ export function fretWindow(dots: FretDot[], cells = 4): { from: number; to: numb
   return { from, to: Math.max(high, from + cells - 1) };
 }
 
-/** A random note (any of the 12 pitch classes), different from the previous one. */
-export function randomNote(previous: number | null, random = Math.random): number {
-  const choices = Array.from({ length: 12 }, (_, pc) => pc).filter((pc) => pc !== previous);
+export const NATURAL_PITCH_CLASSES = [0, 2, 4, 5, 7, 9, 11];
+const ALL_PITCH_CLASSES = Array.from({ length: 12 }, (_, pc) => pc);
+
+/** Pitch classes a game may ask for: the 7 natural notes, or all 12 with the sharps. */
+export const gamePitchClasses = (withSharps: boolean) =>
+  withSharps ? ALL_PITCH_CLASSES : NATURAL_PITCH_CLASSES;
+
+/** A random note, different from the previous one. */
+export function randomNote(
+  previous: number | null,
+  withSharps: boolean,
+  random = Math.random,
+): number {
+  const choices = gamePitchClasses(withSharps).filter((pc) => pc !== previous);
   return choices[Math.floor(random() * choices.length)] ?? 0;
 }

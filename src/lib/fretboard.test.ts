@@ -52,13 +52,19 @@ describe("fretboardNotes", () => {
 });
 
 describe("randomNote", () => {
-  it("never repeats the previous note and includes sharps", () => {
+  it("never repeats the previous note and includes sharps when asked", () => {
     const seen = new Set<number>();
     for (let i = 0; i < 110; i++) {
-      const note = randomNote(0, () => i / 110);
+      const note = randomNote(0, true, () => i / 110);
       expect(note).not.toBe(0);
       seen.add(note);
     }
     expect(seen.size).toBe(11);
+  });
+
+  it("gives only natural notes without sharps", () => {
+    const seen = new Set<number>();
+    for (let i = 0; i < 60; i++) seen.add(randomNote(null, false, () => i / 60));
+    expect([...seen].sort((a, b) => a - b)).toEqual([0, 2, 4, 5, 7, 9, 11]);
   });
 });
