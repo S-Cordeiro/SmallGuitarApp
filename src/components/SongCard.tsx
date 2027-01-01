@@ -2,12 +2,6 @@ import { detectLinkType, LINK_LABELS } from "@/lib/links";
 import type { Song } from "@/types/database";
 import { Icon } from "./ui/Icon";
 
-const LINK_STYLES = {
-  tab: "bg-turquoise/20 text-fg",
-  video: "bg-fg text-page",
-  other: "bg-fg/10 text-fg",
-};
-
 export function TagChip({ tag }: { tag: string }) {
   return (
     <span className="rounded-full bg-sand/50 px-2.5 py-0.5 text-xs font-medium text-maroon dark:bg-sand/15 dark:text-sand">
@@ -16,7 +10,7 @@ export function TagChip({ tag }: { tag: string }) {
   );
 }
 
-/** A link shown as a small icon: note = tab, play = video. */
+/** A link shown as a small icon: note = tab, play button = video, chain = other. */
 function SongLink({ url }: { url: string }) {
   const type = detectLinkType(url);
   return (
@@ -26,7 +20,7 @@ function SongLink({ url }: { url: string }) {
       rel="noopener noreferrer"
       aria-label={`${LINK_LABELS[type]} : ${url}`}
       title={LINK_LABELS[type]}
-      className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${LINK_STYLES[type]}`}
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-fg/10 text-fg hover:bg-fg/15"
     >
       <Icon name={type === "other" ? "link" : type} />
     </a>

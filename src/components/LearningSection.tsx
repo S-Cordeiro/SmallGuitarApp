@@ -28,9 +28,9 @@ export function LearningSection({
       {songs.length === 0 ? (
         <EmptyState>Aucun morceau en cours. Ajoute celui que tu veux apprendre !</EmptyState>
       ) : (
-        <ul className="columns-2 gap-3">
+        <ul className="space-y-3">
           {songs.map((song) => (
-            <li key={song.id} className="mb-3 break-inside-avoid">
+            <li key={song.id}>
               <SongCard song={song} compact top={<KnownToggle songId={song.id} />}>
                 <SongActions song={song} tagSuggestions={tagSuggestions} />
               </SongCard>

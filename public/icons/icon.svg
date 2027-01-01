@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <path id="pick" d="M0.5 1 C0.42 0.95 0 0.48 0 0.24 C0 0.06 0.24 0 0.5 0 C0.76 0 1 0.06 1 0.24 C1 0.48 0.58 0.95 0.5 1 Z"/>
+  </defs>
+  <rect width="512" height="512" fill="#00353F"/>
+  <g transform="translate(256 240)">
+    <use href="#pick" transform="scale(330 360) translate(-0.5 -0.42)" fill="#D46F4D"/>
+    <use href="#pick" transform="scale(240 262) translate(-0.5 -0.42)" fill="#FFBF66"/>
+    <use href="#pick" transform="scale(156 170) translate(-0.5 -0.42)" fill="#08C5D1"/>
+    <use href="#pick" transform="scale(78 85) translate(-0.5 -0.42)" fill="#430C05"/>
+  </g>
+</svg>
