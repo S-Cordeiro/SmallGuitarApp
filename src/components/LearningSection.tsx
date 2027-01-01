@@ -31,7 +31,7 @@ export function LearningSection({
         <ul className="space-y-3">
           {songs.map((song) => (
             <li key={song.id}>
-              <SongCard song={song} compact top={<KnownToggle songId={song.id} />}>
+              <SongCard song={song} compact inlineLinks top={<KnownToggle songId={song.id} />}>
                 <SongActions song={song} tagSuggestions={tagSuggestions} />
               </SongCard>
             </li>

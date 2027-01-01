@@ -1,6 +1,6 @@
 "use client";
 
-import { noteName, STANDARD_TUNING } from "@/lib/tunings";
+import { noteName } from "@/lib/tunings";
 import { Button } from "../ui/Button";
 import { TunerGauge } from "./TunerGauge";
 import { usePitch } from "./usePitch";
@@ -23,19 +23,6 @@ export function Tuner() {
         cents={reading?.cents ?? null}
         listening={listening}
       />
-
-      <ul className="flex justify-between gap-2" aria-label="Cordes (accordage standard)">
-        {STANDARD_TUNING.map((midi, index) => (
-          <li
-            key={index}
-            className={`flex h-12 flex-1 items-center justify-center rounded-xl text-lg font-bold transition-colors ${
-              reading?.midi === midi ? "bg-turquoise text-ink" : "bg-fg/10 text-fg/70"
-            }`}
-          >
-            {noteName(midi).letter}
-          </li>
-        ))}
-      </ul>
 
       {(status === "denied" || status === "unsupported") && (
         <p

@@ -32,14 +32,30 @@ export function SongCard({
   song,
   top,
   compact = false,
+  inlineLinks = false,
   children,
 }: {
   song: Song;
   top?: React.ReactNode;
   /** Smaller tile, for two-column lists. */
   compact?: boolean;
+  /** Links on the same bottom row as the buttons (links left, buttons right). */
+  inlineLinks?: boolean;
   children?: React.ReactNode;
 }) {
+  const links = song.links.length > 0 && (
+    <ul
+      className={`flex flex-wrap gap-2 ${inlineLinks ? "" : compact ? "mt-2" : "mt-3"}`}
+      aria-label="Liens"
+    >
+      {song.links.map((url) => (
+        <li key={url}>
+          <SongLink url={url} />
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <article className={`rounded-2xl bg-sunken ring-1 ring-fg/10 ${compact ? "p-3" : "p-4"}`}>
       <div className="flex items-start justify-between gap-3">
@@ -60,17 +76,18 @@ export function SongCard({
           ))}
         </ul>
       )}
-      {song.links.length > 0 && (
-        <ul className={`flex flex-wrap gap-2 ${compact ? "mt-2" : "mt-3"}`} aria-label="Liens">
-          {song.links.map((url) => (
-            <li key={url}>
-              <SongLink url={url} />
-            </li>
-          ))}
-        </ul>
-      )}
-      {children && (
-        <div className={`flex flex-wrap gap-2 ${compact ? "mt-1" : "mt-3"}`}>{children}</div>
+      {inlineLinks ? (
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          {links}
+          {children}
+        </div>
+      ) : (
+        <>
+          {links}
+          {children && (
+            <div className={`flex flex-wrap gap-2 ${compact ? "mt-1" : "mt-3"}`}>{children}</div>
+          )}
+        </>
       )}
     </article>
   );
