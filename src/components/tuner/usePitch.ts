@@ -22,10 +22,15 @@ function median(values: number[]): number {
 }
 
 /** Listens to the microphone and returns the note heard and how far off it is. */
-export function usePitch() {
+export function usePitch(onReading?: (reading: NoteReading) => void) {
   const [status, setStatus] = useState<MicStatus>("idle");
   const [reading, setReading] = useState<NoteReading | null>(null);
   const stopRef = useRef<(() => void) | null>(null);
+  const onReadingRef = useRef(onReading);
+
+  useEffect(() => {
+    onReadingRef.current = onReading;
+  }, [onReading]);
 
   const stop = useCallback(() => {
     stopRef.current?.();
@@ -77,6 +82,7 @@ export function usePitch() {
         const next = nearestNote(smoothed, note);
         note = next.midi;
         setReading(next);
+        onReadingRef.current?.(next);
       } else if (++silent === SILENT_FRAMES) {
         recent.length = 0;
         smoothed = null;

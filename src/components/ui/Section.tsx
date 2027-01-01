@@ -7,11 +7,13 @@ export function PageHeader({ title, action }: { title: string; action?: React.Re
   );
 }
 
-const ACCENT_CLASSES = {
+export const ACCENT_CLASSES = {
   terracotta: "bg-terracotta text-maroon",
   turquoise: "bg-turquoise text-ink",
   sand: "bg-sand text-maroon",
 };
+
+export type Accent = keyof typeof ACCENT_CLASSES;
 
 /** A box with a colored title bar, used to separate the sections of a page. */
 export function Section({
@@ -21,7 +23,7 @@ export function Section({
   children,
 }: {
   title: string;
-  accent: keyof typeof ACCENT_CLASSES;
+  accent: Accent;
   action?: React.ReactNode;
   children: React.ReactNode;
 }) {

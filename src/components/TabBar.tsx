@@ -19,6 +19,11 @@ const TABS = [
     label: "Accordeur",
     icon: "M8 2h2v8a2 2 0 0 0 4 0V2h2v8a4 4 0 0 1-3 3.87V22h-2v-8.13A4 4 0 0 1 8 10z",
   },
+  {
+    href: "/memo",
+    label: "Mémo",
+    icon: "M5 3h11l3 3v15H5zm3 5v2h8V8zm0 4v2h8v-2zm0 4v2h5v-2z",
+  },
 ];
 
 export function TabBar() {
@@ -60,7 +65,7 @@ function TabContent({ icon, label, active }: { icon: string; label: string; acti
       }`}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 fill-current">
-        <path d={icon} />
+        <path d={icon} fillRule="evenodd" />
       </svg>
       {label}
     </span>
