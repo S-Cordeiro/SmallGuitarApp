@@ -11,10 +11,7 @@ export function FormMessage({ error, message }: { error?: string; message?: stri
   }
   if (message) {
     return (
-      <p
-        role="status"
-        className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200"
-      >
+      <p role="status" className="rounded-xl bg-turquoise/20 p-3 text-sm text-fg">
         {message}
       </p>
     );

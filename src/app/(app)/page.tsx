@@ -8,7 +8,7 @@ import { getDailySongs } from "@/data/daily";
 import { getNotes } from "@/data/notes";
 import { getAllTags, getSongs } from "@/data/songs";
 import { requireUser } from "@/lib/auth";
-import { formatLongParisDate, todayInParis } from "@/lib/dates";
+import { todayInParis } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Accueil" };
 
@@ -16,9 +16,8 @@ export default async function HomePage() {
   const user = await requireUser();
   if (!user) redirect("/login");
 
-  const now = new Date();
   const [dailySongs, learningSongs, tags, notes] = await Promise.all([
-    getDailySongs(user, todayInParis(now)),
+    getDailySongs(user, todayInParis()),
     getSongs(user, "learning"),
     getAllTags(user),
     getNotes(user),
@@ -26,10 +25,10 @@ export default async function HomePage() {
 
   return (
     <>
-      <PageHeader title="Accueil" subtitle={formatLongParisDate(now)} />
+      <PageHeader title="Accueil" />
       <DailySongs songs={dailySongs} />
       <LearningSection songs={learningSongs} tagSuggestions={tags} />
-      <Section title="Notes">
+      <Section title="Notes" accent="sand">
         <NotesEditor initial={notes} />
       </Section>
     </>

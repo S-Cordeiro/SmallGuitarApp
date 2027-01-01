@@ -42,7 +42,7 @@ export function SongDialog({
       <dialog
         ref={dialogRef}
         aria-label={title}
-        className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-white p-5 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
+        className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-surface p-5 text-fg"
       >
         <h2 className="mb-4 text-xl font-semibold">{title}</h2>
         {openCount > 0 && (

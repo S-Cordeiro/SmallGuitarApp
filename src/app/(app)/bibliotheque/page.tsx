@@ -31,7 +31,7 @@ export default async function LibraryPage() {
       />
       <LibraryView songs={songs} allTags={tags} />
 
-      <footer className="mt-12 flex flex-col gap-2 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+      <footer className="mt-12 flex flex-col gap-2 border-t border-fg/15 pt-6">
         {/* A plain link: the browser downloads the file sent by the route. */}
         <a href="/api/export" download className={buttonClasses("secondary")}>
           Exporter mes données (JSON)

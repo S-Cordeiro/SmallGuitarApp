@@ -22,7 +22,7 @@ export function TabBar() {
   return (
     <nav
       aria-label="Navigation principale"
-      className="safe-bottom fixed inset-x-0 bottom-0 border-t border-zinc-200 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/90"
+      className="safe-bottom fixed inset-x-0 bottom-0 border-t border-fg/10 bg-surface/90 backdrop-blur"
     >
       <ul className="mx-auto flex max-w-2xl">
         {TABS.map((tab) => {
@@ -51,7 +51,7 @@ function TabContent({ icon, label, active }: { icon: string; label: string; acti
   return (
     <span
       className={`flex flex-col items-center gap-0.5 ${
-        highlighted ? "text-amber-600 dark:text-amber-500" : "text-zinc-500 dark:text-zinc-400"
+        highlighted ? "font-bold text-maroon dark:text-sand" : "text-fg/60"
       }`}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 fill-current">

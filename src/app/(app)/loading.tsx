@@ -2,13 +2,10 @@
 export default function Loading() {
   return (
     <div aria-busy="true" aria-label="Chargement…" className="animate-pulse pt-2">
-      <div className="mb-6 space-y-2">
-        <div className="h-4 w-32 rounded bg-zinc-200 dark:bg-zinc-800" />
-        <div className="h-8 w-48 rounded bg-zinc-200 dark:bg-zinc-800" />
-      </div>
+      <div className="mb-6 h-8 w-48 rounded bg-fg/10" />
       <div className="space-y-3">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="h-24 rounded-2xl bg-zinc-200 dark:bg-zinc-800" />
+          <div key={i} className="h-40 rounded-3xl bg-fg/10" />
         ))}
       </div>
     </div>

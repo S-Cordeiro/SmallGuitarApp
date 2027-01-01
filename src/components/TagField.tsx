@@ -40,7 +40,7 @@ export function TagField({ initial, suggestions }: { initial: string[]; suggesti
                 type="button"
                 onClick={() => setTags(tags.filter((t) => t !== tag))}
                 aria-label={`Retirer le tag ${tag}`}
-                className="inline-flex min-h-11 items-center gap-1 rounded-full bg-amber-100 px-3 text-sm font-medium text-amber-900 dark:bg-amber-950 dark:text-amber-200"
+                className="inline-flex min-h-11 items-center gap-1 rounded-full bg-sand/50 px-3 text-sm font-medium text-maroon dark:bg-sand/15 dark:text-sand"
               >
                 {tag} <span aria-hidden="true">✕</span>
               </button>
@@ -76,7 +76,7 @@ export function TagField({ initial, suggestions }: { initial: string[]; suggesti
               key={tag}
               type="button"
               onClick={() => addTag(tag)}
-              className="min-h-11 rounded-full border border-zinc-300 px-3 text-sm dark:border-zinc-700"
+              className="min-h-11 rounded-full border border-fg/25 px-3 text-sm"
             >
               + {tag}
             </button>

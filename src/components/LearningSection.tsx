@@ -13,7 +13,8 @@ export function LearningSection({
 }) {
   return (
     <Section
-      title="En cours d'apprentissage"
+      title="En cours"
+      accent="turquoise"
       action={
         <SongDialog
           status="learning"

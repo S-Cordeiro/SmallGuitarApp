@@ -79,9 +79,7 @@ export function LibraryView({ songs, allTags }: { songs: Song[]; allTags: string
                 aria-pressed={active}
                 onClick={() => toggleTag(tag)}
                 className={`min-h-11 rounded-full px-3 text-sm font-medium ${
-                  active
-                    ? "bg-amber-600 text-white"
-                    : "bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200"
+                  active ? "bg-primary text-on-primary" : "bg-fg/10 text-fg"
                 }`}
               >
                 {tag}
@@ -91,7 +89,7 @@ export function LibraryView({ songs, allTags }: { songs: Song[]; allTags: string
         </div>
       )}
 
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="text-sm text-fg/65">
         {visible.length} morceau{visible.length > 1 ? "x" : ""}
       </p>
 

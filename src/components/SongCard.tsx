@@ -2,14 +2,14 @@ import { detectLinkType, LINK_LABELS, shortenUrl } from "@/lib/links";
 import type { Song } from "@/types/database";
 
 const LINK_STYLES = {
-  tab: "bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-200",
-  video: "bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-200",
-  other: "bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200",
+  tab: "bg-turquoise/20 text-fg",
+  video: "bg-terracotta/25 text-fg",
+  other: "bg-fg/10 text-fg",
 };
 
 export function TagChip({ tag }: { tag: string }) {
   return (
-    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+    <span className="rounded-full bg-sand/50 px-2.5 py-0.5 text-xs font-medium text-maroon dark:bg-sand/15 dark:text-sand">
       {tag}
     </span>
   );
@@ -41,11 +41,11 @@ export function SongCard({
   children?: React.ReactNode;
 }) {
   return (
-    <article className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800">
+    <article className="rounded-2xl bg-sunken p-4 ring-1 ring-fg/10">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="text-lg font-semibold break-words">{song.title}</h3>
-          {song.artist && <p className="text-zinc-600 dark:text-zinc-400">{song.artist}</p>}
+          {song.artist && <p className="text-fg/70">{song.artist}</p>}
         </div>
         {top}
       </div>

@@ -23,9 +23,7 @@ export function PlayedToggle({ songId, played }: { songId: string; played: boole
       <label
         htmlFor={id}
         className={`flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl px-3 font-medium ${
-          optimisticPlayed
-            ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200"
-            : "bg-zinc-100 dark:bg-zinc-800"
+          optimisticPlayed ? "bg-turquoise text-ink" : "bg-fg/10"
         }`}
       >
         <input
@@ -33,7 +31,7 @@ export function PlayedToggle({ songId, played }: { songId: string; played: boole
           type="checkbox"
           checked={optimisticPlayed}
           onChange={(event) => toggle(event.target.checked)}
-          className="h-6 w-6 accent-emerald-600"
+          className="h-6 w-6 accent-ink"
         />
         Joué aujourd&apos;hui
       </label>

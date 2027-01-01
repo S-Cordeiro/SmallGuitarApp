@@ -6,7 +6,7 @@ import { EmptyState, Section } from "./ui/Section";
 
 export function DailySongs({ songs }: { songs: DailySong[] }) {
   return (
-    <Section title="Morceaux du jour">
+    <Section title="Morceaux du jour" accent="terracotta">
       {songs.length > 0 && (
         <ul className="space-y-3">
           {songs.map((song) => (
@@ -24,10 +24,7 @@ export function DailySongs({ songs }: { songs: DailySong[] }) {
             {songs.length === 0
               ? "Ta bibliothèque est vide. Ajoute les morceaux que tu connais pour avoir des morceaux du jour !"
               : "Ajoute d'autres morceaux à ta bibliothèque pour varier les tirages !"}{" "}
-            <Link
-              href="/bibliotheque"
-              className="font-semibold text-amber-700 underline dark:text-amber-500"
-            >
+            <Link href="/bibliotheque" className="font-semibold underline">
               Aller à la bibliothèque
             </Link>
           </EmptyState>

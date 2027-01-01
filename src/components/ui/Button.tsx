@@ -3,10 +3,9 @@ import type { ButtonHTMLAttributes } from "react";
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-  primary: "bg-amber-600 text-white hover:bg-amber-700 active:bg-amber-800",
-  secondary:
-    "bg-zinc-100 text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700",
-  ghost: "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800",
+  primary: "bg-primary text-on-primary hover:opacity-90 active:opacity-80",
+  secondary: "bg-fg/10 text-fg hover:bg-fg/15 active:bg-fg/20",
+  ghost: "text-fg hover:bg-fg/10",
   danger: "bg-red-600 text-white hover:bg-red-700",
 };
 

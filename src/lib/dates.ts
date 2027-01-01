@@ -26,15 +26,3 @@ const MS_PER_DAY = 24 * 60 * 60 * 1000;
 export function daysBetween(from: string, to: string): number {
   return Math.round((isoDateToUtcMs(to) - isoDateToUtcMs(from)) / MS_PER_DAY);
 }
-
-const longParisDateFormatter = new Intl.DateTimeFormat("fr-FR", {
-  timeZone: PARIS_TIME_ZONE,
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-});
-
-/** e.g. "samedi 19 décembre", in the Europe/Paris time zone. */
-export function formatLongParisDate(now: Date = new Date()): string {
-  return longParisDateFormatter.format(now);
-}

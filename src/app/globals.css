@@ -1,8 +1,43 @@
 @import "tailwindcss";
 
+/* Palette: maroon #430C05, terracotta #D46F4D, sand #FFBF66, turquoise #08C5D1, ink #00353F */
+@theme inline {
+  --color-maroon: #430c05;
+  --color-terracotta: #d46f4d;
+  --color-sand: #ffbf66;
+  --color-turquoise: #08c5d1;
+  --color-ink: #00353f;
+
+  /* Colors that change between light and dark mode (values below). */
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-fg: var(--fg);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+}
+
 :root {
   color-scheme: light dark;
   -webkit-tap-highlight-color: transparent;
+
+  --page: #fff3e0;
+  --surface: #ffffff;
+  --sunken: #fff8ee;
+  --fg: #00353f;
+  --primary: #430c05;
+  --on-primary: #ffbf66;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #00222a;
+    --surface: #00353f;
+    --sunken: #002a32;
+    --fg: #fff1dc;
+    --primary: #d46f4d;
+    --on-primary: #430c05;
+  }
 }
 
 body {
@@ -20,5 +55,5 @@ body {
 }
 
 dialog::backdrop {
-  background: rgb(0 0 0 / 0.5);
+  background: rgb(0 34 42 / 0.6);
 }

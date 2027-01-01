@@ -71,7 +71,7 @@ export function NotesEditor({ initial }: { initial: string }) {
           className={`${inputClasses} min-h-48 py-2 leading-relaxed`}
         />
       ) : (
-        <div className="min-h-24 rounded-2xl bg-white p-4 leading-relaxed whitespace-pre-wrap break-words shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800">
+        <div className="min-h-24 rounded-2xl bg-sunken p-4 leading-relaxed break-words whitespace-pre-wrap ring-1 ring-fg/10">
           {content.trim() ? (
             linkify(content).map((segment, index) =>
               segment.type === "link" ? (
@@ -80,7 +80,7 @@ export function NotesEditor({ initial }: { initial: string }) {
                   href={segment.value}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-amber-700 underline dark:text-amber-500"
+                  className="font-medium underline decoration-terracotta decoration-2 underline-offset-2"
                 >
                   {segment.value}
                 </a>
@@ -89,7 +89,7 @@ export function NotesEditor({ initial }: { initial: string }) {
               ),
             )
           ) : (
-            <span className="text-zinc-500 dark:text-zinc-400">
+            <span className="text-fg/65">
               Rien pour l&apos;instant. Note ici ce que tu veux apprendre ensuite et tes ressources.
             </span>
           )}
@@ -98,7 +98,7 @@ export function NotesEditor({ initial }: { initial: string }) {
       <div className="mt-2 flex items-center justify-between gap-3">
         <p
           role="status"
-          className={`text-sm ${status === "error" ? "text-red-700 dark:text-red-400" : "text-zinc-500 dark:text-zinc-400"}`}
+          className={`text-sm ${status === "error" ? "text-red-700 dark:text-red-400" : "text-fg/65"}`}
         >
           {STATUS_TEXT[status]}
         </p>

@@ -1,50 +1,46 @@
-export function PageHeader({
-  title,
-  subtitle,
-  action,
-}: {
-  title: string;
-  subtitle?: string;
-  action?: React.ReactNode;
-}) {
+export function PageHeader({ title, action }: { title: string; action?: React.ReactNode }) {
   return (
     <header className="mb-6 flex items-end justify-between gap-4 pt-2">
-      <div>
-        {subtitle && (
-          <p className="text-sm font-medium text-zinc-500 first-letter:uppercase dark:text-zinc-400">
-            {subtitle}
-          </p>
-        )}
-        <h1 className="text-3xl font-bold">{title}</h1>
-      </div>
+      <h1 className="text-3xl font-bold">{title}</h1>
       {action}
     </header>
   );
 }
 
+const ACCENT_CLASSES = {
+  terracotta: "bg-terracotta text-maroon",
+  turquoise: "bg-turquoise text-ink",
+  sand: "bg-sand text-maroon",
+};
+
+/** A box with a colored title bar, used to separate the sections of a page. */
 export function Section({
   title,
+  accent,
   action,
   children,
 }: {
   title: string;
+  accent: keyof typeof ACCENT_CLASSES;
   action?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <section className="mb-10">
-      <div className="mb-3 flex items-center justify-between gap-4">
-        <h2 className="text-xl font-semibold">{title}</h2>
+    <section className="mb-6 overflow-hidden rounded-3xl bg-surface shadow-sm ring-1 ring-fg/10">
+      <div
+        className={`flex min-h-14 items-center justify-between gap-4 px-4 py-2 ${ACCENT_CLASSES[accent]}`}
+      >
+        <h2 className="text-xl font-bold">{title}</h2>
         {action}
       </div>
-      {children}
+      <div className="p-4">{children}</div>
     </section>
   );
 }
 
 export function EmptyState({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-dashed border-zinc-300 p-6 text-center text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
+    <div className="rounded-2xl border border-dashed border-fg/30 p-6 text-center text-fg/75">
       {children}
     </div>
   );
