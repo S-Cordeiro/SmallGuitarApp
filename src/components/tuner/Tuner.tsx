@@ -1,6 +1,6 @@
 "use client";
 
-import { nearestNote, noteName, STANDARD_TUNING } from "@/lib/tunings";
+import { noteName, STANDARD_TUNING } from "@/lib/tunings";
 import { Button } from "../ui/Button";
 import { TunerGauge } from "./TunerGauge";
 import { usePitch } from "./usePitch";
@@ -13,8 +13,7 @@ const MESSAGES = {
 
 /** Chromatic tuner: recognizes the note automatically. */
 export function Tuner() {
-  const { status, frequency, start, stop } = usePitch();
-  const reading = frequency ? nearestNote(frequency) : null;
+  const { status, reading, start, stop } = usePitch();
   const listening = status === "listening";
 
   return (

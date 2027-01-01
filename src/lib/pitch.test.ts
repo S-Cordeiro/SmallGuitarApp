@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectPitch } from "./pitch";
+import { detectPitch, smoothFrequency } from "./pitch";
 import { centsOff, nearestNote, noteFrequency, noteName } from "./tunings";
 
 const RATE = 48000;
@@ -17,7 +17,7 @@ function tone(partials: [frequency: number, amplitude: number][], size = 4096): 
 
 describe("detectPitch", () => {
   it.each([82.41, 110, 146.83, 196, 246.94, 329.63, 73.42])("finds a pure %f Hz tone", (f) => {
-    const found = detectPitch(tone([[f, 0.5]]), RATE);
+    const found = detectPitch(tone([[f, 0.5]]), RATE)?.frequency;
     expect(found).not.toBeNull();
     expect(Math.abs(centsOff(found ?? 0, f))).toBeLessThan(2);
   });
@@ -31,7 +31,7 @@ describe("detectPitch", () => {
       ]),
       RATE,
     );
-    expect(Math.abs(centsOff(found ?? 0, 82.41))).toBeLessThan(3);
+    expect(Math.abs(centsOff(found?.frequency ?? 0, 82.41))).toBeLessThan(3);
   });
 
   it("still follows a quiet, fading string", () => {
@@ -42,7 +42,11 @@ describe("detectPitch", () => {
       ]),
       RATE,
     );
-    expect(Math.abs(centsOff(found ?? 0, 110))).toBeLessThan(3);
+    expect(Math.abs(centsOff(found?.frequency ?? 0, 110))).toBeLessThan(3);
+  });
+
+  it("reports a high clarity for a clean note", () => {
+    expect(detectPitch(tone([[196, 0.5]]), RATE)?.clarity).toBeGreaterThan(0.95);
   });
 
   it("returns null for silence", () => {
@@ -56,6 +60,22 @@ describe("detectPitch", () => {
       return seed / 2147483647 - 0.5;
     });
     expect(detectPitch(noise, RATE)).toBeNull();
+  });
+});
+
+describe("smoothFrequency", () => {
+  it("starts from the first reading", () => {
+    expect(smoothFrequency(null, 110, 0.2)).toBe(110);
+  });
+
+  it("moves only part of the way toward a nearby reading", () => {
+    const next = smoothFrequency(110, 111, 0.2);
+    expect(next).toBeGreaterThan(110);
+    expect(next).toBeLessThan(110.5);
+  });
+
+  it("jumps straight to a new note", () => {
+    expect(smoothFrequency(110, 146.83, 0.2)).toBe(146.83);
   });
 });
 
@@ -77,5 +97,12 @@ describe("tunings", () => {
     expect(flatLowE.cents).toBeLessThan(-30);
     expect(nearestNote(335).cents).toBeGreaterThan(0);
     expect(nearestNote(277.18).midi).toBe(61); // C# between strings
+  });
+
+  it("keeps the held note near the boundary between two notes", () => {
+    const between = noteFrequency(45.55); // a bit past halfway from A to A#
+    expect(nearestNote(between).midi).toBe(46);
+    expect(nearestNote(between, 45).midi).toBe(45);
+    expect(nearestNote(noteFrequency(45.8), 45).midi).toBe(46);
   });
 });

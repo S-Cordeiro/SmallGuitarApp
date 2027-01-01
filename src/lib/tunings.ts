@@ -18,8 +18,19 @@ export function centsOff(frequency: number, target: number): number {
   return 1200 * Math.log2(frequency / target);
 }
 
-/** The nearest note (any of the 12) to the heard frequency, and how far off it is. */
-export function nearestNote(frequency: number): { midi: number; cents: number } {
+/** Keep showing the current note until the sound is this far from it (hysteresis). */
+const NOTE_HOLD_CENTS = 65;
+
+/**
+ * The nearest note (any of the 12) to the heard frequency, and how far off it is.
+ * When `heldMidi` is given, it stays the note until the sound clearly moves away,
+ * so the display does not flicker between two neighbouring notes.
+ */
+export function nearestNote(frequency: number, heldMidi?: number): { midi: number; cents: number } {
+  if (heldMidi !== undefined) {
+    const cents = centsOff(frequency, noteFrequency(heldMidi));
+    if (Math.abs(cents) <= NOTE_HOLD_CENTS) return { midi: heldMidi, cents };
+  }
   const midi = Math.round(69 + 12 * Math.log2(frequency / 440));
   return { midi, cents: centsOff(frequency, noteFrequency(midi)) };
 }

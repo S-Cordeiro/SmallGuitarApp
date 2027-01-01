@@ -1,31 +1,36 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { detectPitch } from "@/lib/pitch";
+import { detectPitch, smoothFrequency } from "@/lib/pitch";
+import { nearestNote } from "@/lib/tunings";
 
 export type MicStatus = "idle" | "listening" | "denied" | "unsupported";
+export type NoteReading = { midi: number; cents: number };
 
-const HISTORY = 3;
+/** Frames whose sound is less clear than this are ignored (noise, pluck attack). */
+const MIN_CLARITY = 0.85;
+/** Recent readings kept to drop outliers with a median. */
+const WINDOW = 5;
+/** Smoothing strength: lower = calmer needle, higher = faster needle. */
+const SMOOTHING = 0.15;
 /** Frames without a note before the display goes back to "waiting" (~1.5 s). */
 const SILENT_FRAMES = 90;
-/** A jump bigger than this (in semitones) means a new note: forget the history. */
-const NEW_NOTE_SEMITONES = 0.7;
 
 function median(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
   return sorted[Math.floor(sorted.length / 2)] ?? 0;
 }
 
-/** Listens to the microphone and returns the note frequency heard (smoothed), or null. */
+/** Listens to the microphone and returns the note heard and how far off it is. */
 export function usePitch() {
   const [status, setStatus] = useState<MicStatus>("idle");
-  const [frequency, setFrequency] = useState<number | null>(null);
+  const [reading, setReading] = useState<NoteReading | null>(null);
   const stopRef = useRef<(() => void) | null>(null);
 
   const stop = useCallback(() => {
     stopRef.current?.();
     stopRef.current = null;
-    setFrequency(null);
+    setReading(null);
     setStatus("idle");
   }, []);
 
@@ -47,29 +52,36 @@ export function usePitch() {
       return;
     }
     await context.resume();
-    const analyser = context.createAnalyser();
-    analyser.fftSize = 4096;
-    context.createMediaStreamSource(stream).connect(analyser);
+
+    // Keep only the guitar's range: removes hum below and hiss above.
+    const highpass = new BiquadFilterNode(context, { type: "highpass", frequency: 60 });
+    const lowpass = new BiquadFilterNode(context, { type: "lowpass", frequency: 1200 });
+    const analyser = new AnalyserNode(context, { fftSize: 4096 });
+    context.createMediaStreamSource(stream).connect(highpass).connect(lowpass).connect(analyser);
+
     const samples = new Float32Array(analyser.fftSize);
-    const history: number[] = [];
+    const recent: number[] = [];
+    let smoothed: number | null = null;
+    let note: number | undefined;
     let silent = 0;
     let frame = 0;
 
     const tick = () => {
       analyser.getFloatTimeDomainData(samples);
       const heard = detectPitch(samples, context.sampleRate);
-      if (heard) {
+      if (heard && heard.clarity >= MIN_CLARITY) {
         silent = 0;
-        const last = history[history.length - 1];
-        if (last && Math.abs(12 * Math.log2(heard / last)) > NEW_NOTE_SEMITONES) {
-          history.length = 0;
-        }
-        history.push(heard);
-        if (history.length > HISTORY) history.shift();
-        setFrequency(median(history));
+        recent.push(heard.frequency);
+        if (recent.length > WINDOW) recent.shift();
+        smoothed = smoothFrequency(smoothed, median(recent), SMOOTHING);
+        const next = nearestNote(smoothed, note);
+        note = next.midi;
+        setReading(next);
       } else if (++silent === SILENT_FRAMES) {
-        history.length = 0;
-        setFrequency(null);
+        recent.length = 0;
+        smoothed = null;
+        note = undefined;
+        setReading(null);
       }
       frame = requestAnimationFrame(tick);
     };
@@ -86,5 +98,5 @@ export function usePitch() {
   // Release the microphone when leaving the page.
   useEffect(() => () => stopRef.current?.(), []);
 
-  return { status, frequency, start, stop };
+  return { status, reading, start, stop };
 }

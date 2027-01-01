@@ -8,8 +8,14 @@ const SILENCE_RMS = 0.002;
 const MIN_CLARITY = 0.5;
 const PEAK_RATIO = 0.9;
 
+export type PitchReading = {
+  frequency: number;
+  /** 0 to 1: how clearly the sound repeats (low = noise). */
+  clarity: number;
+};
+
 /** Returns the fundamental frequency (Hz) of the sound, or null if silent / not a clear note. */
-export function detectPitch(samples: Float32Array, sampleRate: number): number | null {
+export function detectPitch(samples: Float32Array, sampleRate: number): PitchReading | null {
   const size = samples.length;
   let energy = 0;
   for (let i = 0; i < size; i++) energy += (samples[i] ?? 0) ** 2;
@@ -62,5 +68,19 @@ export function detectPitch(samples: Float32Array, sampleRate: number): number |
   const right = nsdf[period + 1] ?? 0;
   const curve = left - 2 * mid + right;
   const shift = curve !== 0 ? (left - right) / (2 * curve) : 0;
-  return sampleRate / (period + shift);
+  return { frequency: sampleRate / (period + shift), clarity: highest };
+}
+
+/** A jump bigger than this (in semitones) means a new note, not a detuned one. */
+const NEW_NOTE_SEMITONES = 0.7;
+
+/**
+ * Exponential moving average of the pitch, in the log (musical) scale,
+ * so the needle moves smoothly. Jumps straight to a new note.
+ */
+export function smoothFrequency(previous: number | null, heard: number, alpha: number): number {
+  if (previous === null || Math.abs(12 * Math.log2(heard / previous)) > NEW_NOTE_SEMITONES) {
+    return heard;
+  }
+  return 2 ** ((1 - alpha) * Math.log2(previous) + alpha * Math.log2(heard));
 }
