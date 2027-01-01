@@ -330,7 +330,7 @@ Ouvrir l'adresse Vercel dans Safari → bouton Partager → « Sur l'écran d'ac
 
 ### Git
 - **Ne jamais commiter de secret.** `.env.local` (et tout `.env*` sauf `.env.example`) dans `.gitignore` dès le premier commit. Avant chaque commit, vérifie qu'aucune clé ni adresse e-mail personnelle n'est dans les fichiers suivis.
-- **Branches de fonctionnalité** : une branche par jalon ou fonctionnalité (`feat/library`, `feat/daily-draw`, `fix/…`), fusionnée dans `main` quand elle fonctionne. Demande-moi avant de fusionner ou de pousser.
+- **Directement sur `main`** (décision du 2027-01-01) : objectif = itérer vite, pas un projet parfait. Après chaque changement demandé, commit sur `main` et push tout de suite, sans me demander, pour que je voie le résultat sur mon iPhone via Vercel. Pas de branches.
 - **Conventional Commits**, messages en anglais : `feat: add quick add form to library`, `fix: …`, `test: …`, `docs: …`, `chore: …`, `refactor: …`.
 - **Petits commits ciblés** : un changement logique par commit.
 - **README à jour** : à chaque jalon, mettre à jour le README (ce que fait l'app, comment l'installer et la lancer en local, variables d'environnement, comment déployer, comment appliquer les migrations).
