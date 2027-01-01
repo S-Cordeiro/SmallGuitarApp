@@ -15,7 +15,7 @@ export function TagChip({ tag }: { tag: string }) {
   );
 }
 
-function SongLink({ url }: { url: string }) {
+function SongLink({ url, compact }: { url: string; compact: boolean }) {
   const type = detectLinkType(url);
   return (
     <a
@@ -23,9 +23,10 @@ function SongLink({ url }: { url: string }) {
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl px-3 text-sm ${LINK_STYLES[type]}`}
+      aria-label={compact ? `${LINK_LABELS[type]} : ${url}` : undefined}
     >
       <span className="font-semibold">{LINK_LABELS[type]}</span>
-      <span className="truncate opacity-75">{shortenUrl(url, 28)}</span>
+      {!compact && <span className="truncate opacity-75">{shortenUrl(url, 28)}</span>}
     </a>
   );
 }
@@ -34,18 +35,23 @@ function SongLink({ url }: { url: string }) {
 export function SongCard({
   song,
   top,
+  compact = false,
   children,
 }: {
   song: Song;
   top?: React.ReactNode;
+  /** Smaller tile, for the two-column library. */
+  compact?: boolean;
   children?: React.ReactNode;
 }) {
   return (
-    <article className="rounded-2xl bg-sunken p-4 ring-1 ring-fg/10">
+    <article className={`rounded-2xl bg-sunken ring-1 ring-fg/10 ${compact ? "p-3" : "p-4"}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-lg font-semibold break-words">{song.title}</h3>
-          {song.artist && <p className="text-fg/70">{song.artist}</p>}
+          <h3 className={`font-semibold break-words ${compact ? "leading-snug" : "text-lg"}`}>
+            {song.title}
+          </h3>
+          {song.artist && <p className={`text-fg/70 ${compact ? "text-sm" : ""}`}>{song.artist}</p>}
         </div>
         {top}
       </div>
@@ -59,15 +65,17 @@ export function SongCard({
         </ul>
       )}
       {song.links.length > 0 && (
-        <ul className="mt-3 flex flex-wrap gap-2" aria-label="Liens">
+        <ul className={`flex flex-wrap gap-2 ${compact ? "mt-2" : "mt-3"}`} aria-label="Liens">
           {song.links.map((url) => (
             <li key={url} className="max-w-full">
-              <SongLink url={url} />
+              <SongLink url={url} compact={compact} />
             </li>
           ))}
         </ul>
       )}
-      {children && <div className="mt-3 flex flex-wrap gap-2">{children}</div>}
+      {children && (
+        <div className={`flex flex-wrap gap-2 ${compact ? "mt-1" : "mt-3"}`}>{children}</div>
+      )}
     </article>
   );
 }

@@ -1,11 +1,5 @@
-/** Guitar tunings, from the lowest (6th) string to the highest. Notes are MIDI numbers. */
-export const TUNINGS = [
-  { id: "standard", label: "Standard", notes: [40, 45, 50, 55, 59, 64] },
-  { id: "drop-d", label: "Drop D", notes: [38, 45, 50, 55, 59, 64] },
-  { id: "open-d", label: "Open D", notes: [38, 45, 50, 54, 57, 62] },
-] as const;
-
-export type Tuning = (typeof TUNINGS)[number];
+/** Standard guitar tuning (E A D G B E), lowest string first. Notes are MIDI numbers. */
+export const STANDARD_TUNING = [40, 45, 50, 55, 59, 64] as const;
 
 const LETTERS = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
 const FRENCH = ["Do", "Do♯", "Ré", "Ré♯", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "La♯", "Si"];
@@ -24,19 +18,8 @@ export function centsOff(frequency: number, target: number): number {
   return 1200 * Math.log2(frequency / target);
 }
 
-/** The string of the tuning closest to the heard frequency, and how far off it is. */
-export function closestString(
-  frequency: number,
-  notes: readonly number[],
-): { index: number; cents: number } {
-  let index = 0;
-  let cents = Infinity;
-  notes.forEach((midi, i) => {
-    const offset = centsOff(frequency, noteFrequency(midi));
-    if (Math.abs(offset) < Math.abs(cents)) {
-      index = i;
-      cents = offset;
-    }
-  });
-  return { index, cents };
+/** The nearest note (any of the 12) to the heard frequency, and how far off it is. */
+export function nearestNote(frequency: number): { midi: number; cents: number } {
+  const midi = Math.round(69 + 12 * Math.log2(frequency / 440));
+  return { midi, cents: centsOff(frequency, noteFrequency(midi)) };
 }

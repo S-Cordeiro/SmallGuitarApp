@@ -13,11 +13,14 @@ export function SongDialog({
   triggerLabel,
   title,
   variant = "primary",
+  triggerAriaLabel,
 }: {
   song?: Song;
   status: SongStatus;
   tagSuggestions: string[];
-  triggerLabel: string;
+  triggerLabel: React.ReactNode;
+  /** Needed when the trigger shows only an icon. */
+  triggerAriaLabel?: string;
   title: string;
   variant?: "primary" | "secondary" | "subtle";
 }) {
@@ -32,6 +35,7 @@ export function SongDialog({
       <Button
         type="button"
         variant={variant}
+        aria-label={triggerAriaLabel}
         onClick={() => {
           setOpenCount((count) => count + 1);
           dialogRef.current?.showModal();

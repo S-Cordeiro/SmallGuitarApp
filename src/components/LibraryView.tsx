@@ -96,11 +96,11 @@ export function LibraryView({ songs, allTags }: { songs: Song[]; allTags: string
       {visible.length === 0 ? (
         <EmptyState>Aucun morceau ne correspond à ta recherche.</EmptyState>
       ) : (
-        <ul className="space-y-3">
+        <ul className="columns-2 gap-3">
           {visible.map((song) => (
-            <li key={song.id}>
-              <SongCard song={song}>
-                <SongActions song={song} tagSuggestions={allTags} />
+            <li key={song.id} className="mb-3 break-inside-avoid">
+              <SongCard song={song} compact>
+                <SongActions song={song} tagSuggestions={allTags} compact />
               </SongCard>
             </li>
           ))}

@@ -3,7 +3,15 @@
 import { useOptimistic, useState, useTransition } from "react";
 import { setPlayedToday } from "@/actions/practice";
 
-export function PlayedToggle({ songId, played }: { songId: string; played: boolean }) {
+export function PlayedToggle({
+  songId,
+  played,
+  onSaved,
+}: {
+  songId: string;
+  played: boolean;
+  onSaved?: (played: boolean) => void;
+}) {
   const [optimisticPlayed, setOptimisticPlayed] = useOptimistic(played);
   const [, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -13,7 +21,8 @@ export function PlayedToggle({ songId, played }: { songId: string; played: boole
     startTransition(async () => {
       setOptimisticPlayed(next);
       const result = await setPlayedToday(songId, next);
-      if (!result.ok) setError(result.error);
+      if (result.ok) onSaved?.(next);
+      else setError(result.error);
     });
   }
 

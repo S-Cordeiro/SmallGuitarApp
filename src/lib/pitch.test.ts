@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { detectPitch } from "./pitch";
-import { centsOff, closestString, noteFrequency, noteName, TUNINGS } from "./tunings";
+import { centsOff, nearestNote, noteFrequency, noteName } from "./tunings";
 
 const RATE = 48000;
 
@@ -59,12 +59,12 @@ describe("tunings", () => {
     expect(noteName(54)).toEqual({ letter: "F♯", french: "Fa♯" });
   });
 
-  it("finds the closest string and the offset", () => {
-    const standard = TUNINGS[0].notes;
-    expect(closestString(110, standard)).toEqual({ index: 1, cents: expect.closeTo(0, 3) });
-    const flatLowE = closestString(80, standard);
-    expect(flatLowE.index).toBe(0);
-    expect(flatLowE.cents).toBeLessThan(-40);
-    expect(closestString(335, standard).cents).toBeGreaterThan(0);
+  it("finds the nearest note and the offset", () => {
+    expect(nearestNote(110)).toEqual({ midi: 45, cents: expect.closeTo(0, 3) });
+    const flatLowE = nearestNote(80.5);
+    expect(flatLowE.midi).toBe(40);
+    expect(flatLowE.cents).toBeLessThan(-30);
+    expect(nearestNote(335).cents).toBeGreaterThan(0);
+    expect(nearestNote(277.18).midi).toBe(61); // C# between strings
   });
 });
